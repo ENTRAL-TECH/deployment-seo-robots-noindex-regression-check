@@ -4,6 +4,21 @@ Deterministic SEO regression checker for web deployments. After each deploy, it 
 
 **Apify Store:** [deployment-seo-robots-noindex-regression-check](https://apify.com/entral/deployment-seo-robots-noindex-regression-check) (actor id `ih4GenaEXJH3BKdYc`)
 
+## What this does
+
+After every deploy, it verifies that your critical pages are still indexable. For each URL you supply it checks:
+
+- HTTP status (200 expected; 404/410 flagged as `missing`)
+- `robots.txt` — whether the page path is Disallowed
+- `<meta name="robots" content="noindex">` in the HTML
+- `X-Robots-Tag: noindex` response header
+
+It returns one JSON row per URL with a pass/fail verdict and a human-readable `evidence` string, plus a top-level summary with pass/fail counts. No browser, no JavaScript rendering — plain HTTP fetches, so results are reproducible and cheap.
+
+## Who it is for
+
+Small web agencies and solo developers who deploy client sites and want a fast, deterministic post-deploy check that no page accidentally lost its indexability. No setup, no browser, no third-party dependencies — just Node.js 18+ and a list of URLs.
+
 ## Input
 
 ```json
@@ -18,7 +33,7 @@ Deterministic SEO regression checker for web deployments. After each deploy, it 
 
 ## Output
 
-One JSON row per URL:
+One JSON row per URL, plus a top-level summary:
 
 ```json
 {
@@ -50,8 +65,15 @@ The edge run demonstrates that the actor correctly flags each failure mode with 
 
 ## Run locally
 
+The example script runs the actor against a public URL and prints the same deterministic JSON the Apify actor returns:
+
 ```bash
-npm install
+./example/run-check.sh https://example.com
+```
+
+Or run the actor directly with a JSON input file:
+
+```bash
 node src/actor.js examples/input-customer.json
 ```
 
