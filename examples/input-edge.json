@@ -1,0 +1,9 @@
+{
+  "criticalPages": [
+    "https://httpbin.org/response-headers?X-Robots-Tag=noindex",
+    "https://www.redhat.com/en/search",
+    "https://www.redhat.com/en/srnrc-removed-page-check-404",
+    "https://www.redhat.com/profiles/"
+  ],
+  "timeoutMs": 20000
+}

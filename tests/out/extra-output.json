@@ -1,0 +1,154 @@
+{
+  "rows": [
+    {
+      "canonical": "http://127.0.0.1:47613/",
+      "checks": {
+        "canonical": "fail",
+        "meta_description": "ok",
+        "noindex": "ok",
+        "robots": "ok",
+        "title": "ok"
+      },
+      "evidence": "HTTP 200 from http://127.0.0.1:47613/canon-elsewhere; robots.txt HTTP 200: allowed (Allow: /); no noindex found; canonical points elsewhere: http://127.0.0.1:47613/ (link); title present; meta description present",
+      "failures": [
+        "canonical"
+      ],
+      "final_url": "http://127.0.0.1:47613/canon-elsewhere",
+      "http_status": 200,
+      "meta_description": "Canonical points to home.",
+      "noindex_source": null,
+      "robots_rule": "Allow: /",
+      "robots_txt_http_status": 200,
+      "status": "fail",
+      "title": "Dup",
+      "url": "http://127.0.0.1:47613/canon-elsewhere"
+    },
+    {
+      "canonical": "http://127.0.0.1:47613/clean",
+      "checks": {
+        "canonical": "ok",
+        "meta_description": "ok",
+        "noindex": "ok",
+        "robots": "ok",
+        "title": "ok"
+      },
+      "evidence": "HTTP 200 from http://127.0.0.1:47613/clean; robots.txt HTTP 200: allowed (Allow: /); no noindex found; self-canonical; title present; meta description present",
+      "failures": [],
+      "final_url": "http://127.0.0.1:47613/clean",
+      "http_status": 200,
+      "meta_description": "A page that must stay indexable.",
+      "noindex_source": null,
+      "robots_rule": "Allow: /",
+      "robots_txt_http_status": 200,
+      "status": "pass",
+      "title": "Clean page",
+      "url": "http://127.0.0.1:47613/clean"
+    },
+    {
+      "canonical": null,
+      "checks": {
+        "canonical": "error",
+        "meta_description": "error",
+        "noindex": "error",
+        "robots": "ok",
+        "title": "error"
+      },
+      "evidence": "HTTP 404 from http://127.0.0.1:47613/gone; robots.txt HTTP 200: allowed (Allow: /); page not 2xx: HTML checks not evaluable",
+      "failures": [
+        "noindex",
+        "canonical",
+        "title",
+        "meta_description"
+      ],
+      "final_url": "http://127.0.0.1:47613/gone",
+      "http_status": 404,
+      "meta_description": null,
+      "noindex_source": null,
+      "robots_rule": "Allow: /",
+      "robots_txt_http_status": 200,
+      "status": "fail",
+      "title": null,
+      "url": "http://127.0.0.1:47613/gone"
+    },
+    {
+      "canonical": "http://127.0.0.1:47613/no-title-desc",
+      "checks": {
+        "canonical": "ok",
+        "meta_description": "fail",
+        "noindex": "ok",
+        "robots": "ok",
+        "title": "fail"
+      },
+      "evidence": "HTTP 200 from http://127.0.0.1:47613/no-title-desc; robots.txt HTTP 200: allowed (Allow: /); no noindex found; self-canonical; no <title>; no meta description",
+      "failures": [
+        "title",
+        "meta_description"
+      ],
+      "final_url": "http://127.0.0.1:47613/no-title-desc",
+      "http_status": 200,
+      "meta_description": null,
+      "noindex_source": null,
+      "robots_rule": "Allow: /",
+      "robots_txt_http_status": 200,
+      "status": "fail",
+      "title": null,
+      "url": "http://127.0.0.1:47613/no-title-desc"
+    },
+    {
+      "canonical": "http://127.0.0.1:47613/private/page",
+      "checks": {
+        "canonical": "ok",
+        "meta_description": "ok",
+        "noindex": "ok",
+        "robots": "fail",
+        "title": "ok"
+      },
+      "evidence": "HTTP 200 from http://127.0.0.1:47613/private/page; robots.txt HTTP 200: DISALLOWED (Disallow: /private/); no noindex found; self-canonical; title present; meta description present",
+      "failures": [
+        "robots"
+      ],
+      "final_url": "http://127.0.0.1:47613/private/page",
+      "http_status": 200,
+      "meta_description": "Disallowed by robots.txt.",
+      "noindex_source": null,
+      "robots_rule": "Disallow: /private/",
+      "robots_txt_http_status": 200,
+      "status": "fail",
+      "title": "Private",
+      "url": "http://127.0.0.1:47613/private/page"
+    },
+    {
+      "canonical": null,
+      "checks": {
+        "canonical": "ok",
+        "meta_description": "ok",
+        "noindex": "fail",
+        "robots": "ok",
+        "title": "ok"
+      },
+      "evidence": "HTTP 200 from http://127.0.0.1:47613/xrobots; robots.txt HTTP 200: allowed (Allow: /); NOINDEX via X-Robots-Tag \"noindex\"; no canonical declared; title present; meta description present",
+      "failures": [
+        "noindex"
+      ],
+      "final_url": "http://127.0.0.1:47613/xrobots",
+      "http_status": 200,
+      "meta_description": "X-Robots-Tag header.",
+      "noindex_source": "X-Robots-Tag \"noindex\"",
+      "robots_rule": "Allow: /",
+      "robots_txt_http_status": 200,
+      "status": "fail",
+      "title": "Header noindex",
+      "url": "http://127.0.0.1:47613/xrobots"
+    }
+  ],
+  "summary": {
+    "canonical_not_ok": 2,
+    "fail": 5,
+    "meta_description_not_ok": 2,
+    "noindex_not_ok": 2,
+    "pass": 1,
+    "robots_not_ok": 1,
+    "title_not_ok": 2,
+    "total_pages": 6
+  }
+}

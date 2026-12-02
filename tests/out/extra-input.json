@@ -1,0 +1,11 @@
+{
+  "criticalPages": [
+    "http://127.0.0.1:47613/private/page",
+    "http://127.0.0.1:47613/canon-elsewhere",
+    "http://127.0.0.1:47613/no-title-desc",
+    "http://127.0.0.1:47613/xrobots",
+    "http://127.0.0.1:47613/gone",
+    "http://127.0.0.1:47613/clean"
+  ],
+  "timeoutMs": 5000
+}

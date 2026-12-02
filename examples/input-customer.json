@@ -1,0 +1,9 @@
+{
+  "criticalPages": [
+    "https://www.redhat.com/en",
+    "https://www.redhat.com/en/about",
+    "https://www.redhat.com/en/technologies/cloud-computing/openshift",
+    "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"
+  ],
+  "timeoutMs": 20000
+}

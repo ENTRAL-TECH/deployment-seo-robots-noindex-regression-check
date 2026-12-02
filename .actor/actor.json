@@ -1,0 +1,60 @@
+{
+  "actorSpecification": 1,
+  "name": "deployment-seo-robots-noindex-regression-check",
+  "title": "Deployment SEO Robots & Noindex Regression Check",
+  "description": "After each deployment, checks critical pages for accidental noindex, robots.txt Disallow, missing canonical, missing title, and missing meta description. Returns one dataset row per page with status ok/blocked/missing/error, HTTP status, robots_disallowed, noindex, noindex_source, and an evidence line.",
+  "version": "1.1",
+  "buildTag": "latest",
+  "input": {
+    "title": "Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "criticalPages": {
+        "title": "Critical pages",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of page URLs to check after deployment"
+      },
+      "timeoutMs": {
+        "title": "Timeout (ms)",
+        "type": "number",
+        "default": 20000,
+        "description": "Per-page HTTP timeout in milliseconds"
+      }
+    }
+  },
+  "output": {
+    "title": "Output",
+    "type": "object",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "http_status": {
+          "type": "number"
+        },
+        "robots_disallowed": {
+          "type": "boolean"
+        },
+        "noindex": {
+          "type": "boolean"
+        },
+        "noindex_source": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "readme": "../README.md"
+}

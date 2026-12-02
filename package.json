@@ -1,0 +1,10 @@
+{
+  "name": "deployment-seo-robots-noindex-regression-check",
+  "version": "1.1.0",
+  "description": "Local deterministic checker: per critical page 5 checks (noindex, robots, canonical, title, meta_description), status pass/fail, failures list.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/actor.js",
+  "scripts": { "start": "node src/actor.js", "test": "node tests/run-tests.js" },
+  "engines": { "node": ">=18" }
+}

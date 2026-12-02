@@ -1,0 +1,6 @@
+{
+  "criticalPages": [
+    "http://127.0.0.1:47613/noindex"
+  ],
+  "timeoutMs": 5000
+}
